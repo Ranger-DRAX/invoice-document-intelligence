@@ -1,0 +1,102 @@
+{
+  "generated_at": "2026-12-20 12:33:42 UTC",
+  "git_commit": "b75550c",
+  "model": "gemini-3.5-flash-lite",
+  "seed": 42,
+  "synthetic": {
+    "count": 20,
+    "success_rate": 1.0,
+    "failure_rate": 0.0,
+    "needs_review_rate": 0.2,
+    "overall_field_accuracy": 1.0,
+    "per_field_accuracy": {
+      "invoice_number": 1.0,
+      "invoice_date": 1.0,
+      "supplier_name": 1.0,
+      "customer_name": 1.0,
+      "subtotal": 1.0,
+      "tax": 1.0,
+      "total": 1.0,
+      "currency": 1.0
+    },
+    "line_item_precision": 1.0,
+    "line_item_recall": 1.0,
+    "line_item_f1": 1.0,
+    "hallucination_rate": 0.0,
+    "hallucinated_fields": 0,
+    "non_null_predictions": 157,
+    "latency": {
+      "mean_sec": 3.348,
+      "p50_sec": 2.579,
+      "p95_sec": 5.694,
+      "by_file_type": {
+        "image": {
+          "count": 6,
+          "mean_sec": 3.922,
+          "p50_sec": 3.697,
+          "p95_sec": 4.984
+        },
+        "pdf_digital": {
+          "count": 6,
+          "mean_sec": 2.124,
+          "p50_sec": 2.158,
+          "p95_sec": 2.388
+        },
+        "pdf_mixed": {
+          "count": 1,
+          "mean_sec": 5.068,
+          "p50_sec": 5.068,
+          "p95_sec": 5.068
+        },
+        "pdf_scanned": {
+          "count": 2,
+          "mean_sec": 6.778,
+          "p50_sec": 6.778,
+          "p95_sec": 7.863
+        },
+        "spreadsheet": {
+          "count": 5,
+          "mean_sec": 2.412,
+          "p50_sec": 2.389,
+          "p95_sec": 2.587
+        }
+      }
+    }
+  },
+  "real": {
+    "count": 2,
+    "success_rate": 1.0,
+    "failure_rate": 0.0,
+    "needs_review_rate": 1.0,
+    "overall_field_accuracy": 0.5625,
+    "per_field_accuracy": {
+      "invoice_number": 0.5,
+      "invoice_date": 1.0,
+      "supplier_name": 0.5,
+      "customer_name": 1.0,
+      "subtotal": 0.5,
+      "tax": 1.0,
+      "total": 0.0,
+      "currency": 0.0
+    },
+    "line_item_precision": 0.75,
+    "line_item_recall": 0.75,
+    "line_item_f1": 0.75,
+    "hallucination_rate": 0.0,
+    "hallucinated_fields": 0,
+    "non_null_predictions": 8,
+    "latency": {
+      "mean_sec": 4.127,
+      "p50_sec": 4.127,
+      "p95_sec": 4.165,
+      "by_file_type": {
+        "image": {
+          "count": 2,
+          "mean_sec": 4.127,
+          "p50_sec": 4.127,
+          "p95_sec": 4.165
+        }
+      }
+    }
+  }
+}

@@ -5,7 +5,7 @@ configfile: pyproject.toml
 testpaths: tests
 plugins: anyio-4.16.0, Faker-40.83.0, huggingface_hub-2.8.0, platformdirs-4.16.0, asyncio-1.5.0, cov-7.1.0
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
-collected 107 items
+collected 110 items
 
 tests\api\test_documents_full_api.py .....                               [  4%]
 tests\api\test_documents_upload.py ...                                   [  7%]
@@ -14,15 +14,16 @@ tests\failure\test_extraction_failures.py ......                         [ 14%]
 tests\failure\test_worker_failures.py ..                                 [ 16%]
 tests\integration\test_pipeline_integration.py ..                        [ 18%]
 tests\integration\test_search_hybrid.py ..                               [ 20%]
-tests\live\test_live_gemini.py .                                         [ 21%]
-tests\test_smoke.py .                                                    [ 22%]
-tests\unit\test_ai_extractor.py ....                                     [ 26%]
-tests\unit\test_ai_postprocess.py ...........................            [ 51%]
-tests\unit\test_extraction_image.py ....                                 [ 55%]
-tests\unit\test_extraction_pdf.py ...                                    [ 57%]
-tests\unit\test_extraction_spreadsheet.py ...                            [ 60%]
-tests\unit\test_search_chunking_rrf.py ...                               [ 63%]
-tests\unit\test_sniffer.py ....                                          [ 67%]
+tests\live\test_live_gemini.py .                                         [ 20%]
+tests\test_smoke.py .                                                    [ 21%]
+tests\unit\test_ai_extractor.py ....                                     [ 25%]
+tests\unit\test_ai_postprocess.py ...........................            [ 50%]
+tests\unit\test_eval_metrics.py ...                                      [ 52%]
+tests\unit\test_extraction_image.py ....                                 [ 56%]
+tests\unit\test_extraction_pdf.py ...                                    [ 59%]
+tests\unit\test_extraction_spreadsheet.py ...                            [ 61%]
+tests\unit\test_search_chunking_rrf.py ...                               [ 64%]
+tests\unit\test_sniffer.py ....                                          [ 68%]
 tests\unit\test_validation_duplicates.py ...                             [ 70%]
 tests\unit\test_validation_rules.py ................................     [100%]
 
@@ -96,4 +97,4 @@ app\workers\tasks.py                      45     12    73%
 ----------------------------------------------------------
 TOTAL                                   2021    188    91%
 Coverage XML written to file ../reports/coverage-backend.xml
-====================== 107 passed, 3 warnings in 26.33s =======================
+====================== 110 passed, 3 warnings in 24.51s =======================
