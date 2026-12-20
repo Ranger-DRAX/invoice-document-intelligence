@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import math
+import os
 import re
 import uuid
 from abc import ABC, abstractmethod
@@ -81,6 +82,8 @@ class SentenceTransformerEmbedder(Embedder):
 
     def _load(self) -> Any:
         if self._model is None:
+            os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
+            os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
             from sentence_transformers import SentenceTransformer
 
             self._model = SentenceTransformer(self._model_name)
@@ -92,6 +95,39 @@ class SentenceTransformerEmbedder(Embedder):
         model = self._load()
         encoded = model.encode(texts, normalize_embeddings=True)
         return [[float(x) for x in row] for row in encoded]
+
+
+class GeminiEmbedder(Embedder):
+    """Gemini API embedder using gemini-embedding-001."""
+
+    def __init__(
+        self,
+        api_key: str,
+        model_name: str = "gemini-embedding-001",
+        dim: int = 384,
+    ) -> None:
+        from google import genai
+
+        self._client = genai.Client(api_key=api_key)
+        self._model_name = model_name
+        self._dim = dim
+
+    @property
+    def dimension(self) -> int:
+        return self._dim
+
+    def embed_texts(self, texts: list[str]) -> list[list[float]]:
+        if not texts:
+            return []
+        from google.genai import types
+
+        res = self._client.models.embed_content(
+            model=self._model_name,
+            contents=texts,  # type: ignore[arg-type]
+            config=types.EmbedContentConfig(output_dimensionality=self._dim),
+        )
+        embeddings = res.embeddings or []
+        return [[float(x) for x in (emb.values or [])] for emb in embeddings]
 
 
 @dataclass(frozen=True)
@@ -229,6 +265,12 @@ def get_embedder(settings: Settings | None = None) -> Embedder:
     cfg = settings or get_settings()
     if cfg.embedder_provider == "hash":
         return DeterministicHashEmbedder(dim=cfg.embedding_dim)
+    if cfg.embedder_provider == "gemini" and cfg.gemini_api_key:
+        return GeminiEmbedder(
+            api_key=cfg.gemini_api_key,
+            model_name=cfg.embedding_model,
+            dim=cfg.embedding_dim,
+        )
     return SentenceTransformerEmbedder(model_name=cfg.embedding_model, dim=cfg.embedding_dim)
 
 

@@ -103,7 +103,12 @@ def download_document_file(
 ) -> FileResponse:
     """Stream the stored raw document for UI preview or download."""
     path, filename, mime_type = get_document_file_info(db=db, document_id=document_id)
-    return FileResponse(path=path, media_type=mime_type, filename=filename)
+    return FileResponse(
+        path=path,
+        media_type=mime_type,
+        filename=filename,
+        content_disposition_type="inline",
+    )
 
 
 @router.post(

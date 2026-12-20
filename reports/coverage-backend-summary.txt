@@ -81,7 +81,7 @@ app\schemas\extraction.py                 29      0   100%
 app\schemas\validation.py                  3      0   100%
 app\search\__init__.py                     0      0   100%
 app\search\chunking.py                    38      0   100%
-app\search\embeddings.py                 127     19    85%
+app\search\embeddings.py                 148     34    77%
 app\search\hybrid.py                     124     11    91%
 app\services\__init__.py                   0      0   100%
 app\services\document_service.py         166     10    94%
@@ -94,6 +94,6 @@ app\workers\__init__.py                    0      0   100%
 app\workers\celery_app.py                  5      0   100%
 app\workers\tasks.py                      45     12    73%
 ----------------------------------------------------------
-TOTAL                                   2000    173    91%
+TOTAL                                   2021    188    91%
 Coverage XML written to file ../reports/coverage-backend.xml
-====================== 107 passed, 3 warnings in 26.21s =======================
+====================== 107 passed, 3 warnings in 26.33s =======================
