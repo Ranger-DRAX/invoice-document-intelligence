@@ -1,0 +1,99 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "invoice-intel-backend"
+version = "0.1.0"
+description = "AI-Powered Invoice Document Intelligence System"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "python-multipart>=0.0.12",
+    "sqlalchemy>=2.0.36",
+    "alembic>=1.14.0",
+    "psycopg[binary]>=3.2.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.6.0",
+    "celery>=5.4.0",
+    "redis>=5.2.0",
+    "chromadb>=1.0.0",
+    "pymupdf>=1.25.0",
+    "pdf2image>=1.17.0",
+    "pytesseract>=0.3.13",
+    "opencv-python-headless>=4.10.0",
+    "pillow>=11.0.0",
+    "pandas>=2.2.0",
+    "openpyxl>=3.1.5",
+    "xlrd>=2.0.1",
+    "chardet>=5.2.0",
+    "google-genai>=1.0.0",
+    "sentence-transformers>=3.3.0",
+    "rapidfuzz>=3.10.0",
+    "structlog>=24.4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-cov>=6.0.0",
+    "pytest-asyncio>=0.24.0",
+    "httpx>=0.28.0",
+    "ruff>=0.8.0",
+    "black>=24.10.0",
+    "mypy>=1.13.0",
+    "faker>=33.0.0",
+    "reportlab>=4.2.5",
+    "pandas-stubs>=2.2.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = [
+    "fitz",
+    "fitz.*",
+    "pdf2image",
+    "pdf2image.*",
+    "pytesseract",
+    "pytesseract.*",
+    "cv2",
+    "cv2.*",
+    "xlrd",
+    "xlrd.*",
+    "celery",
+    "celery.*",
+    "chromadb",
+    "chromadb.*",
+    "sentence_transformers",
+    "sentence_transformers.*",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "live: tests that call a live external LLM API (skipped unless GEMINI_API_KEY is set)",
+]
