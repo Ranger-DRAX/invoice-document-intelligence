@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<testsuites name="vitest tests" tests="1" failures="0" errors="0" time="0.0349842">
-    <testsuite name="tests/smoke.test.tsx" timestamp="2026-12-20T11:31:59.069Z" hostname="DESKTOP-VJH7KRV" tests="1" failures="0" errors="0" skipped="0" time="0.0349842">
-        <testcase classname="tests/smoke.test.tsx" name="HomePage &gt; renders application heading" time="0.0332848">
+<testsuites name="vitest tests" tests="1" failures="0" errors="0" time="0.1978523">
+    <testsuite name="tests/smoke.test.tsx" timestamp="2026-12-20T11:35:16.179Z" hostname="DESKTOP-VJH7KRV" tests="1" failures="0" errors="0" skipped="0" time="0.1978523">
+        <testcase classname="tests/smoke.test.tsx" name="HomePage &gt; renders application heading" time="0.1951099">
         </testcase>
     </testsuite>
 </testsuites>
