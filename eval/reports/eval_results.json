@@ -1,64 +1,70 @@
 {
-  "generated_at": "2026-12-20 12:33:42 UTC",
-  "git_commit": "b75550c",
+  "generated_at": "2026-12-20 12:39:16 UTC",
+  "git_commit": "98a6202",
   "model": "gemini-3.5-flash-lite",
   "seed": 42,
   "synthetic": {
     "count": 20,
-    "success_rate": 1.0,
-    "failure_rate": 0.0,
+    "success_rate": 0.95,
+    "failure_rate": 0.05,
     "needs_review_rate": 0.2,
-    "overall_field_accuracy": 1.0,
+    "overall_field_accuracy": 0.95,
     "per_field_accuracy": {
-      "invoice_number": 1.0,
-      "invoice_date": 1.0,
-      "supplier_name": 1.0,
-      "customer_name": 1.0,
-      "subtotal": 1.0,
-      "tax": 1.0,
-      "total": 1.0,
-      "currency": 1.0
+      "invoice_number": 0.95,
+      "invoice_date": 0.95,
+      "supplier_name": 0.95,
+      "customer_name": 0.95,
+      "subtotal": 0.95,
+      "tax": 0.95,
+      "total": 0.95,
+      "currency": 0.95
     },
-    "line_item_precision": 1.0,
-    "line_item_recall": 1.0,
-    "line_item_f1": 1.0,
+    "line_item_precision": 0.95,
+    "line_item_recall": 0.95,
+    "line_item_f1": 0.95,
     "hallucination_rate": 0.0,
     "hallucinated_fields": 0,
-    "non_null_predictions": 157,
+    "non_null_predictions": 149,
     "latency": {
-      "mean_sec": 3.348,
-      "p50_sec": 2.579,
-      "p95_sec": 5.694,
+      "mean_sec": 3.214,
+      "p50_sec": 2.862,
+      "p95_sec": 4.987,
       "by_file_type": {
         "image": {
-          "count": 6,
-          "mean_sec": 3.922,
-          "p50_sec": 3.697,
-          "p95_sec": 4.984
+          "count": 5,
+          "mean_sec": 3.748,
+          "p50_sec": 3.94,
+          "p95_sec": 4.2
         },
         "pdf_digital": {
           "count": 6,
-          "mean_sec": 2.124,
-          "p50_sec": 2.158,
-          "p95_sec": 2.388
+          "mean_sec": 2.741,
+          "p50_sec": 2.787,
+          "p95_sec": 3.038
         },
         "pdf_mixed": {
           "count": 1,
-          "mean_sec": 5.068,
-          "p50_sec": 5.068,
-          "p95_sec": 5.068
+          "mean_sec": 4.298,
+          "p50_sec": 4.298,
+          "p95_sec": 4.298
         },
         "pdf_scanned": {
           "count": 2,
-          "mean_sec": 6.778,
-          "p50_sec": 6.778,
-          "p95_sec": 7.863
+          "mean_sec": 5.257,
+          "p50_sec": 5.257,
+          "p95_sec": 5.527
+        },
+        "png": {
+          "count": 1,
+          "mean_sec": 2.688,
+          "p50_sec": 2.688,
+          "p95_sec": 2.688
         },
         "spreadsheet": {
           "count": 5,
-          "mean_sec": 2.412,
-          "p50_sec": 2.389,
-          "p95_sec": 2.587
+          "mean_sec": 2.32,
+          "p50_sec": 2.388,
+          "p95_sec": 2.826
         }
       }
     }
@@ -68,13 +74,13 @@
     "success_rate": 1.0,
     "failure_rate": 0.0,
     "needs_review_rate": 1.0,
-    "overall_field_accuracy": 0.5625,
+    "overall_field_accuracy": 0.5,
     "per_field_accuracy": {
       "invoice_number": 0.5,
       "invoice_date": 1.0,
       "supplier_name": 0.5,
       "customer_name": 1.0,
-      "subtotal": 0.5,
+      "subtotal": 0.0,
       "tax": 1.0,
       "total": 0.0,
       "currency": 0.0
@@ -84,17 +90,17 @@
     "line_item_f1": 0.75,
     "hallucination_rate": 0.0,
     "hallucinated_fields": 0,
-    "non_null_predictions": 8,
+    "non_null_predictions": 9,
     "latency": {
-      "mean_sec": 4.127,
-      "p50_sec": 4.127,
-      "p95_sec": 4.165,
+      "mean_sec": 4.068,
+      "p50_sec": 4.068,
+      "p95_sec": 4.346,
       "by_file_type": {
         "image": {
           "count": 2,
-          "mean_sec": 4.127,
-          "p50_sec": 4.127,
-          "p95_sec": 4.165
+          "mean_sec": 4.068,
+          "p50_sec": 4.068,
+          "p95_sec": 4.346
         }
       }
     }

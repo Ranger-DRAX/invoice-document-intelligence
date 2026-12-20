@@ -97,4 +97,4 @@ app\workers\tasks.py                      45     12    73%
 ----------------------------------------------------------
 TOTAL                                   2021    188    91%
 Coverage XML written to file ../reports/coverage-backend.xml
-====================== 110 passed, 3 warnings in 24.51s =======================
+====================== 110 passed, 3 warnings in 32.52s =======================
