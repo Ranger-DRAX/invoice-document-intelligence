@@ -33,7 +33,7 @@ class Settings(BaseSettings):
 
     llm_provider: str = "gemini"
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.5-flash-lite"
 
     embedder_provider: str = "sentence_transformers"
     embedding_model: str = "all-MiniLM-L6-v2"
