@@ -67,6 +67,7 @@ def client(
 
     monkeypatch.setenv("STORAGE_DIR", str(storage_dir))
     monkeypatch.setenv("CHROMA_PERSIST_DIR", str(chroma_dir))
+    monkeypatch.setattr("app.services.document_service.enqueue_document_task", lambda _doc_id: None)
     get_settings.cache_clear()
 
     app = create_app()

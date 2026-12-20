@@ -25,6 +25,13 @@ from app.schemas.api import (
 _SAFE_NAME_RE = re.compile(r"[^A-Za-z0-9._-]+")
 
 
+def enqueue_document_task(doc_id: str) -> None:
+    """Enqueue background document processing on Celery/Redis."""
+    from app.workers.tasks import process_document
+
+    process_document.delay(doc_id)
+
+
 def _sanitize_filename(filename: str | None) -> str:
     raw = Path(filename or "upload.bin").name
     cleaned = _SAFE_NAME_RE.sub("_", raw).strip("._")
@@ -74,6 +81,7 @@ def ingest_uploads(
     db.commit()
     for doc in created:
         db.refresh(doc)
+        enqueue_document_task(str(doc.id))
 
     return [
         DocumentUploadItem(
