@@ -34,6 +34,7 @@ from app.extraction.router import extract_document
 from app.logging import get_logger
 from app.schemas.api import DocumentStatus
 from app.schemas.document_text import DocumentText
+from app.search.hybrid import index_document_chunks
 from app.validation.engine import validate_extraction
 
 logger = get_logger(__name__)
@@ -193,6 +194,8 @@ def run_document_pipeline(
 
         if index_hook is not None:
             index_hook(db, doc.id, doc_text)
+        else:
+            index_document_chunks(db, doc.id, doc_text, settings=cfg)
 
         job.last_error = None
         job.finished_at = _utc_now()

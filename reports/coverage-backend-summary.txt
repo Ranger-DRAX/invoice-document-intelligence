@@ -5,26 +5,32 @@ configfile: pyproject.toml
 testpaths: tests
 plugins: anyio-4.16.0, Faker-40.83.0, huggingface_hub-2.8.0, platformdirs-4.16.0, asyncio-1.5.0, cov-7.1.0
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
-collected 102 items
+collected 107 items
 
 tests\api\test_documents_full_api.py .....                               [  4%]
 tests\api\test_documents_upload.py ...                                   [  7%]
 tests\failure\test_ai_failures.py ..                                     [  9%]
-tests\failure\test_extraction_failures.py ......                         [ 15%]
-tests\failure\test_worker_failures.py ..                                 [ 17%]
-tests\integration\test_pipeline_integration.py ..                        [ 19%]
-tests\live\test_live_gemini.py .                                         [ 20%]
-tests\test_smoke.py .                                                    [ 21%]
-tests\unit\test_ai_extractor.py ....                                     [ 25%]
+tests\failure\test_extraction_failures.py ......                         [ 14%]
+tests\failure\test_worker_failures.py ..                                 [ 16%]
+tests\integration\test_pipeline_integration.py ..                        [ 18%]
+tests\integration\test_search_hybrid.py ..                               [ 20%]
+tests\live\test_live_gemini.py .                                         [ 21%]
+tests\test_smoke.py .                                                    [ 22%]
+tests\unit\test_ai_extractor.py ....                                     [ 26%]
 tests\unit\test_ai_postprocess.py ...........................            [ 51%]
 tests\unit\test_extraction_image.py ....                                 [ 55%]
-tests\unit\test_extraction_pdf.py ...                                    [ 58%]
-tests\unit\test_extraction_spreadsheet.py ...                            [ 61%]
-tests\unit\test_sniffer.py ....                                          [ 65%]
-tests\unit\test_validation_duplicates.py ...                             [ 68%]
+tests\unit\test_extraction_pdf.py ...                                    [ 57%]
+tests\unit\test_extraction_spreadsheet.py ...                            [ 60%]
+tests\unit\test_search_chunking_rrf.py ...                               [ 63%]
+tests\unit\test_sniffer.py ....                                          [ 67%]
+tests\unit\test_validation_duplicates.py ...                             [ 70%]
 tests\unit\test_validation_rules.py ................................     [100%]
 
 ============================== warnings summary ===============================
+.venv\Lib\site-packages\chromadb\telemetry\opentelemetry\__init__.py:128
+  K:\Codes\CareGuide_Assesment\backend\.venv\Lib\site-packages\chromadb\telemetry\opentelemetry\__init__.py:128: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(f):
+
 .venv\Lib\site-packages\fitz\__init__.py:17
   K:\Codes\CareGuide_Assesment\backend\.venv\Lib\site-packages\fitz\__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
     warnings.warn(
@@ -52,6 +58,7 @@ app\api\__init__.py                        0      0   100%
 app\api\corrections.py                    12      0   100%
 app\api\documents.py                      30      0   100%
 app\api\results.py                        12      0   100%
+app\api\search.py                         15      0   100%
 app\config.py                             26      0   100%
 app\db\__init__.py                         3      0   100%
 app\db\models.py                         108      0   100%
@@ -66,15 +73,19 @@ app\extraction\router.py                  22      2    91%
 app\extraction\sniffer.py                 67     12    82%
 app\extraction\spreadsheet.py            120     17    86%
 app\logging.py                            10      0   100%
-app\main.py                               35      2    94%
+app\main.py                               37      2    95%
 app\schemas\__init__.py                    5      0   100%
-app\schemas\api.py                        65      0   100%
+app\schemas\api.py                        74      0   100%
 app\schemas\document_text.py              22      0   100%
 app\schemas\extraction.py                 29      0   100%
 app\schemas\validation.py                  3      0   100%
+app\search\__init__.py                     0      0   100%
+app\search\chunking.py                    38      0   100%
+app\search\embeddings.py                 127     19    85%
+app\search\hybrid.py                     124     11    91%
 app\services\__init__.py                   0      0   100%
 app\services\document_service.py         166     10    94%
-app\services\pipeline.py                 102     18    82%
+app\services\pipeline.py                 104     18    83%
 app\validation\__init__.py                 3      0   100%
 app\validation\duplicates.py              54      2    96%
 app\validation\engine.py                  37      1    97%
@@ -83,6 +94,6 @@ app\workers\__init__.py                    0      0   100%
 app\workers\celery_app.py                  5      0   100%
 app\workers\tasks.py                      45     12    73%
 ----------------------------------------------------------
-TOTAL                                   1683    143    92%
+TOTAL                                   2000    173    91%
 Coverage XML written to file ../reports/coverage-backend.xml
-====================== 102 passed, 2 warnings in 26.26s =======================
+====================== 107 passed, 3 warnings in 26.21s =======================

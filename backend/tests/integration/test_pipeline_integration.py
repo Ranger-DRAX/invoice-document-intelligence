@@ -114,7 +114,11 @@ def test_full_pipeline_completed_and_duplicate_needs_review(
         }
     )
 
-    settings = Settings(storage_dir=tmp_path)
+    settings = Settings(
+        storage_dir=tmp_path,
+        chroma_persist_dir=tmp_path / "chroma",
+        embedder_provider="hash",
+    )
     run_document_pipeline(
         db=db_session,
         document_id=doc_id,

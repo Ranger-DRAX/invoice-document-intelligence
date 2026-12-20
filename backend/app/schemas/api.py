@@ -193,6 +193,32 @@ class ReprocessResponse(BaseModel):
     message: str
 
 
+class SearchHitItem(BaseModel):
+    """Single search hit returned by GET /search."""
+
+    document_id: UUID
+    filename: str
+    status: DocumentStatus
+    invoice_number: str | None = None
+    invoice_date: date | None = None
+    supplier_name: str | None = None
+    total_amount: Decimal | None = None
+    currency: str | None = None
+    score: float
+    snippet: str
+    page_no: int | None = None
+    matched_by: list[str] = Field(default_factory=list)
+
+
+class SearchResponse(BaseModel):
+    """Search response payload for GET /search."""
+
+    query: str
+    mode: str
+    total: int
+    items: list[SearchHitItem]
+
+
 class ErrorResponse(BaseModel):
     """Consistent error envelope returned by API error handlers."""
 
