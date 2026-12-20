@@ -4,7 +4,9 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from app.api.corrections import router as corrections_router
 from app.api.documents import router as documents_router
+from app.api.results import router as results_router
 from app.config import get_settings
 from app.exceptions import AppError, DocumentNotFoundError, InvalidStateTransitionError
 from app.logging import configure_logging
@@ -45,6 +47,8 @@ def create_app() -> FastAPI:
         return JSONResponse(status_code=400, content=body.model_dump())
 
     app.include_router(documents_router)
+    app.include_router(results_router)
+    app.include_router(corrections_router)
 
     @app.get("/health", tags=["system"])
     def health() -> dict[str, str]:

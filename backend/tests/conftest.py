@@ -57,7 +57,10 @@ def db_session(test_engine: Engine) -> Generator[Session, None, None]:
 
 @pytest.fixture()
 def client(
-    db_session: Session, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    test_engine: Engine,
+    db_session: Session,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> Generator[TestClient, None, None]:
     """FastAPI TestClient wired to the test database and temporary storage."""
     storage_dir = tmp_path / "storage"
@@ -70,10 +73,17 @@ def client(
     monkeypatch.setattr("app.services.document_service.enqueue_document_task", lambda _doc_id: None)
     get_settings.cache_clear()
 
+    request_session_local = sessionmaker(
+        bind=test_engine, autoflush=False, autocommit=False, expire_on_commit=False
+    )
     app = create_app()
 
     def _override_get_db() -> Generator[Session, None, None]:
-        yield db_session
+        req_db = request_session_local()
+        try:
+            yield req_db
+        finally:
+            req_db.close()
 
     app.dependency_overrides[get_db] = _override_get_db
     with TestClient(app) as test_client:
