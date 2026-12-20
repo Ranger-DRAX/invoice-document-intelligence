@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<testsuites name="vitest tests" tests="5" failures="0" errors="0" time="0.5488125">
-    <testsuite name="tests/components.test.tsx" timestamp="2026-12-20T12:37:58.543Z" hostname="DESKTOP-VJH7KRV" tests="4" failures="0" errors="0" skipped="0" time="0.478125">
-        <testcase classname="tests/components.test.tsx" name="Frontend Components &gt; UploadPanel uploads selected files and displays queue item" time="0.1169172">
+<testsuites name="vitest tests" tests="5" failures="0" errors="0" time="0.6332965">
+    <testsuite name="tests/components.test.tsx" timestamp="2026-12-20T12:58:13.764Z" hostname="DESKTOP-VJH7KRV" tests="4" failures="0" errors="0" skipped="0" time="0.5545564">
+        <testcase classname="tests/components.test.tsx" name="Frontend Components &gt; UploadPanel uploads selected files and displays queue item" time="0.1172008">
         </testcase>
-        <testcase classname="tests/components.test.tsx" name="Frontend Components &gt; DocumentsTable renders list, empty state, and reprocess button on failed doc" time="0.1879172">
+        <testcase classname="tests/components.test.tsx" name="Frontend Components &gt; DocumentsTable renders list, empty state, and reprocess button on failed doc" time="0.2028393">
         </testcase>
-        <testcase classname="tests/components.test.tsx" name="Frontend Components &gt; DocumentReview highlights validation issues and saves corrections" time="0.1064448">
+        <testcase classname="tests/components.test.tsx" name="Frontend Components &gt; DocumentReview highlights validation issues and saves corrections" time="0.1543993">
         </testcase>
-        <testcase classname="tests/components.test.tsx" name="Frontend Components &gt; SearchPanel submits query and renders results and empty state" time="0.0642659">
+        <testcase classname="tests/components.test.tsx" name="Frontend Components &gt; SearchPanel submits query and renders results and empty state" time="0.0773905">
         </testcase>
     </testsuite>
-    <testsuite name="tests/smoke.test.tsx" timestamp="2026-12-20T12:37:58.547Z" hostname="DESKTOP-VJH7KRV" tests="1" failures="0" errors="0" skipped="0" time="0.0706875">
-        <testcase classname="tests/smoke.test.tsx" name="HomePage &gt; renders upload heading" time="0.0669032">
+    <testsuite name="tests/smoke.test.tsx" timestamp="2026-12-20T12:58:13.771Z" hostname="DESKTOP-VJH7KRV" tests="1" failures="0" errors="0" skipped="0" time="0.0787401">
+        <testcase classname="tests/smoke.test.tsx" name="HomePage &gt; renders upload heading" time="0.0759452">
         </testcase>
     </testsuite>
 </testsuites>

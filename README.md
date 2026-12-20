@@ -103,10 +103,12 @@ createdb -U postgres invoice_intel_test
 make migrate
 ```
 
-### Run the System (4 Terminals)
+### Run the System from Virtual Environment (4 Terminals)
 
-```bash
-# Terminal 1: Redis (if not already running as a service)
+Using `Makefile` shortcuts (automatically uses `backend\.venv`):
+
+```powershell
+# Terminal 1: Redis
 redis-server
 
 # Terminal 2: FastAPI backend (port 8000)
@@ -117,6 +119,25 @@ make worker
 
 # Terminal 4: Next.js frontend (port 3000)
 make web
+```
+
+Or directly inside the activated `backend\.venv` virtual environment (Windows PowerShell):
+
+```powershell
+# Activate backend venv (in Terminals 2 and 3)
+.\backend\.venv\Scripts\Activate.ps1
+
+# Terminal 2 (API)
+cd backend
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+
+# Terminal 3 (Celery worker)
+cd backend
+celery -A app.workers.celery_app worker --loglevel=info --pool=solo
+
+# Terminal 4 (Frontend)
+cd frontend
+npm run dev
 ```
 
 ### Smoke Test
@@ -136,17 +157,6 @@ Expected: HTTP `201` with `status: "queued"`, followed within seconds by `comple
 3. **PostgreSQL database missing or auth failure:** Confirm PostgreSQL service is running, verify `DATABASE_URL` credentials in `.env`, and create `invoice_intel` + `invoice_intel_test` before `make migrate`.
 4. **Redis connection refused:** Start `redis-server` on port `6379` before uploading files or starting `make worker`.
 5. **Missing or deprecated Gemini API key/model:** Set a valid `GEMINI_API_KEY` in `.env` and use an active model (`gemini-3.5-flash-lite` for extraction, `gemini-embedding-001` for embeddings).
-
-### Optional: Docker Setup
-
-*(Dockerfiles and Compose added in Phase 10; requires Docker Desktop / Engine.)*
-
-```bash
-cp .env.example .env   # add your GEMINI_API_KEY
-docker compose up --build
-```
-
-Services exposed: Frontend (`http://localhost:3000`), FastAPI (`http://localhost:8000/docs`), PostgreSQL (`5432`), Redis (`6379`).
 
 ---
 
@@ -382,7 +392,6 @@ Full ADRs live in [`docs/DECISIONS.md`](docs/DECISIONS.md):
 
 ## 10. Known Limitations & Future Work
 
-- **Docker verification on this host:** `backend/Dockerfile`, `frontend/Dockerfile`, and `docker-compose.yml` are provided for containerized deployment, though `docker compose up` was not executed locally because Docker is not installed on this Windows machine.
 - **Currency symbol ambiguity & regional codes:** Non-ISO symbols like `RM` (MYR) or ambiguous `$` require regional context or currency-symbol normalization improvements.
 - **Large 1000-page PDFs:** Currently processed sequentially inside a single Celery task; page-range chunked parallel map-reduce extraction would reduce latency for very large PDFs.
 - **Cross-verification workflows:** Future work includes automated PDF-to-spreadsheet reconciliation rules across linked batch uploads.
