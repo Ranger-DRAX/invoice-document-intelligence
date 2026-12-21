@@ -1,37 +1,97 @@
+# ==============================================================================
+# Documents (ignore all Markdown except root README.md, and all PDFs)
+# ==============================================================================
+*.md
+!/README.md
+!/readme.md
+*.pdf
+*.PDF
+
+# ==============================================================================
+# Environment & Secrets
+# ==============================================================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ==============================================================================
 # Python
+# ==============================================================================
 __pycache__/
 *.py[cod]
 *$py.class
+*.so
+.Python
+/build/
+/dist/
+/wheels/
 *.egg-info/
+*.egg
+.installed.cfg
+MANIFEST
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Virtual environments
 .venv/
 venv/
+ENV/
+env/
+
+# Test, lint & type-check caches
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.tox/
+.nox/
+.hypothesis/
 .coverage
+.coverage.*
 htmlcov/
 
-# Environment & secrets
-.env
-.env.local
-.env.*.local
-
-# Storage & generated datasets
-storage/
-eval/dataset/
-*.log
-dump.rdb
-
-# Node / Frontend
-frontend/node_modules/
-frontend/.next/
-frontend/out/
+# ==============================================================================
+# Node.js / Next.js / Playwright
+# ==============================================================================
+node_modules/
+.pnp
+.pnp.*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
 frontend/coverage/
 frontend/playwright-report/
 frontend/test-results/
 
-# OS / IDE
+# ==============================================================================
+# Local Storage, Datasets, Logs & Runtime Artifacts
+# ==============================================================================
+storage/
+eval/dataset/
+dump.rdb
+*.log
+*.sqlite
+*.sqlite3
+
+# ==============================================================================
+# OS & IDEs
+# ==============================================================================
 .DS_Store
+.AppleDouble
+.LSOverride
+._*
 Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
 .vscode/
 .idea/
+*.swp
+*.swo
+*~
